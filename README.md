@@ -2,7 +2,7 @@
 
 One-page menu site for The Lookout Rooftop Bar, 1000 N Atlantic Ave, Daytona Beach. Built by Halifax Media Group for Maa Shantoshi LLC.
 
-Static HTML: `index.html` plus photos in `img/`. No build step. Open `index.html` in a browser to preview.
+Static HTML: `index.html` plus photos in `img/` and self-hosted fonts in `fonts/` (Kaushan Script and Barlow, both SIL Open Font License). No build step. Design notes and the reasoning behind them: `DESIGN.md`. Open `index.html` in a browser to preview.
 
 ## Content sources
 - Menu: client's printed menu (Sep 2026 proof), confirmed current Dec 6, 2026.
