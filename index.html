@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lookout Rooftop Bar menu</title>
+<meta name="claude:search" content="A mobile-first menu website for The Lookout Rooftop Bar in Daytona Beach. Guests switch between food and drinks, jump to sections like social plates, tacos, cocktails and wine, and see hours and location. Dish and cocktail photos sit beside items, under a header photo of the rooftop at sunset over the ocean, like a beach bar menu card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: easy, warm, local beach bar at golden hour
+   IDEA: the printed menu card you get handed on the rooftop
+   PICTURE: layered sunset over the Atlantic seen past a rooftop rail
+   COLOUR and TYPE: sunset coral field, deep dusk plum ink, sand accent; Unbounded + DM Sans
+   LAYOUT: hero scene, sticky Food/Drinks switch with section links, one calm column of items */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf4,#1a0f1d);--ink:light-dark(#2a1530,#fbeee3);--soft:light-dark(#6d5670,#c9b4c4);--coral:#f26b3a;--sand:#ffd49a;--line:light-dark(#ecdccd,#3a2640);--card:light-dark(#fff,#24162a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:820px;margin:0 auto}
+html{scroll-padding-top:120px}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:linear-gradient(180deg,#5b2a5e 0%,#c2456a 38%,#f26b3a 62%,#ffb067 80%);color:#fff;overflow:hidden}
+.hero .photo{display:block;width:100%;height:clamp(340px,52vw,600px);object-fit:cover;object-position:62% 64%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,21,48,.55) 0%,rgba(42,21,48,.12) 34%,rgba(42,21,48,0) 50%)}
+.hero .txt{position:absolute;z-index:1;left:0;right:0;top:0;padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.hero h1{font-size:clamp(34px,6.4vw,60px);font-weight:800;max-width:11ch}
+.hero p{margin:10px 0 0;font-size:17px;max-width:34ch;opacity:.95}
+.hero h1,.hero p{text-shadow:0 2px 18px rgba(42,21,48,.5)}
+.sun{animation:rise 2.4s ease-out both}
+@keyframes rise{from{transform:translateY(40px)}to{transform:none}}
+.info{background:#2a1530;color:#fbeee3;display:flex;flex-wrap:wrap;gap:10px 28px;padding:16px max(5vw,16px);font-size:15px}
+.info b{color:var(--sand);font-weight:600}
+.info a{color:#fbeee3}
+</style>
+<header class="hero">
+  <img class="photo" src="img/rooftop-sunset-1800.jpg" srcset="img/rooftop-sunset-900.jpg 900w, img/rooftop-sunset-1800.jpg 1800w" sizes="100vw" alt="Sunset over the Atlantic from The Lookout rooftop" width="1800" height="1350"><div class="shade"></div>
+  <div class="txt">
+    <h1>The Lookout Rooftop Bar</h1>
+    <p>Rooftop dining. Ocean breezes and fresh flavors on Daytona Beach.</p>
+  </div>
+</header>
+<div class="info">
+  <span><b>Sun to Thu</b> 3 PM to 11 PM</span>
+  <span><b>Fri and Sat</b> 11 AM to 11 PM</span>
+  <span><a href="https://www.google.com/maps/search/?api=1&query=1000+N+Atlantic+Ave+Daytona+Beach+FL+32118">1000 N Atlantic Ave, Daytona Beach</a></span>
+  <span><a href="tel:+13863170963">(386) 317-0963</a></span>
+</div>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;max-width:820px;margin:0 auto;padding:12px max(5vw,16px) 6px}
+.tabs button{flex:1;min-height:44px;border-radius:999px;border:2px solid var(--coral);background:transparent;color:var(--ink);font:600 16px "DM Sans",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--coral);color:#fff}
+.tabs button:focus-visible,.jump a:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.jump{display:flex;gap:6px;max-width:820px;margin:0 auto;padding:4px max(5vw,16px) 10px;scrollbar-width:none}
+.jump a{padding:8px 12px;border-radius:999px;color:var(--soft);text-decoration:none;font-size:14px;white-space:nowrap}
+.jump a:hover{color:var(--ink);background:var(--line)}
+</style>
+<nav class="bar" aria-label="Menu">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-food" aria-selected="true" aria-controls="food">Food</button>
+    <button role="tab" id="t-drinks" aria-selected="false" aria-controls="drinks">Drinks</button>
+  </div>
+  <div class="jump scroll" id="jump"></div>
+</nav>
+
+<style>
+main .band{padding-top:clamp(20px,3vw,36px)}
+section.cat{margin-bottom:40px}
+.cat h2{font-size:clamp(24px,3.6vw,32px);font-weight:600;color:var(--coral);margin-bottom:4px}
+.note{color:var(--soft);font-size:15px;margin:0 0 12px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.item h3{font:600 17px/1.3 "DM Sans",sans-serif}
+.item .p{font-weight:600;white-space:nowrap;text-align:right}
+.item .d{grid-column:1/-1;color:var(--soft);font-size:15px;margin:0}
+.item .add{grid-column:1/-1;font-size:14px;margin:2px 0 0;color:var(--ink)}
+.item.pic{grid-template-columns:88px minmax(0,1fr) auto;align-items:start}
+.item.pic img{grid-row:1/span 3;width:88px;height:88px;border-radius:14px;object-fit:cover;background:var(--line)}
+.item.pic .d,.item.pic .add{grid-column:2/-1}
+.feat{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;border-radius:20px;margin:0 0 28px;background:var(--line)}
+@media(max-width:420px){.item.pic{grid-template-columns:68px minmax(0,1fr) auto}.item.pic img{width:68px;height:68px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.hh{background:var(--coral);color:#fff;border-radius:18px;padding:22px;margin-bottom:40px}
+.hh h2{color:#fff}
+.hh p{margin:8px 0 0}
+[hidden]{display:none!important}
+</style>
+<main>
+<div class="band"><div class="wrap">
+
+<div id="food" role="tabpanel" aria-labelledby="t-food">
+<img class="feat" src="img/trio-wide.jpg" alt="The Lookout Trio: three hummus dips with pita chips and vegetables" width="1200" height="500">
+
+<section class="cat" id="social-plates"><h2>Social plates</h2>
+<div class="item pic"><img src="img/trio.jpg" alt="The Lookout Trio" width="88" height="88" loading="lazy"><h3>The Lookout Trio</h3><span class="p">$19</span><p class="d">Classic, roasted red pepper and jalapeño-cilantro hummus with pita chips, crostini, carrots, celery and cucumbers</p></div>
+<div class="item"><h3>Seaside Nachos</h3><span class="p">$13</span><p class="d">Tortilla chips, iceberg lettuce, cheddar, pico de gallo, guacamole, sour cream and fire-roasted salsa</p><p class="add">Add beef +$5 · chicken +$6 · shrimp +$8</p></div>
+<div class="item pic"><img src="img/shrimp-cocktail.jpg" alt="Blackened Shrimp Cocktail" width="88" height="88" loading="lazy"><h3>Blackened Shrimp Cocktail</h3><span class="p">$15</span><p class="d">Chilled shrimp with cocktail sauce</p></div>
+<div class="item"><h3>Quesadilla</h3><span class="p">$11</span><p class="d">Flour tortilla, cheddar cheese, pico de gallo, salsa and sour cream</p><p class="add">Add chicken +$6 · shrimp +$8</p></div>
+<div class="item"><h3>Buffalo Wings</h3><span class="p">$15</span><p class="d">Crispy wings tossed in your choice of sauce, with ranch</p></div>
+<div class="item"><h3>Buffalo Cauliflower</h3><span class="p">$12</span><p class="d">Crispy cauliflower tossed in buffalo sauce, with ranch</p></div>
+<div class="item"><h3>Bruschetta</h3><span class="p">$12</span><p class="d">Toasted crostini, tomatoes, basil and balsamic glaze</p></div>
+<div class="item"><h3>Fried Pickles</h3><span class="p">$12</span><p class="d">Crispy battered pickles with ranch</p></div>
+</section>
+
+<section class="cat" id="flatbreads"><h2>Flatbreads</h2>
+<div class="item"><h3>Italian Flatbread</h3><span class="p">$18</span><p class="d">Garlic aioli, Genoa salami, bacon, red onion, garlic and arugula</p></div>
+<div class="item"><h3>BBQ Chicken Flatbread</h3><span class="p">$18</span><p class="d">BBQ sauce, chicken, mozzarella, red onion and ranch</p></div>
+<div class="item pic"><img src="img/margherita.jpg" alt="Margherita Flatbread" width="88" height="88" loading="lazy"><h3>Margherita Flatbread</h3><span class="p">$18</span><p class="d">Tomatoes, mozzarella, basil and balsamic glaze</p></div>
+</section>
+
+<section class="cat" id="salads"><h2>Salads</h2>
+<div class="item"><h3>Caesar Salad</h3><span class="p">$12</span><p class="d">Romaine, parmesan, croutons and Caesar dressing. Available as a wrap.</p><p class="add">Add chicken +$6 · shrimp +$8</p></div>
+<div class="item pic"><img src="img/cobb.jpg" alt="Cobb Salad" width="88" height="88" loading="lazy"><h3>Cobb Salad</h3><span class="p">$14</span><p class="d">Mixed greens, tomato, cucumber, bacon, egg, avocado and bleu cheese crumbles</p><p class="add">Add chicken +$6 · shrimp +$8 · mahi +$10</p></div>
+<div class="item pic"><img src="img/coconut-shrimp-salad.jpg" alt="Coconut Shrimp Salad" width="88" height="88" loading="lazy"><h3>Coconut Shrimp Salad</h3><span class="p">$18</span><p class="d">Mixed greens, coconut shrimp, pineapple-mango salsa, toasted coconut, candied pecans and cilantro-lime vinaigrette</p></div>
+</section>
+
+<section class="cat" id="handhelds"><h2>Handhelds</h2><p class="note">Served with your choice of side.</p>
+<div class="item"><h3>Mahi Sandwich</h3><span class="p">$20</span><p class="d">Grilled, blackened or fried mahi topped with coleslaw on a white bun, served with tater sauce</p></div>
+<div class="item pic"><img src="img/beach-burger.jpg" alt="Beach Burger" width="88" height="88" loading="lazy"><h3>Beach Burger</h3><span class="p">$17</span><p class="d">Jerk-seasoned beef, pepper jack cheese, grilled pineapple and jalapeños on a white bun</p></div>
+<div class="item"><h3>Plain Burger</h3><span class="p">$15</span><p class="d">Lettuce, tomato and onion</p></div>
+<div class="item"><h3>Caprese Chicken Sandwich</h3><span class="p">$17</span><p class="d">Grilled or fried chicken, mozzarella, tomato, basil and balsamic glaze on a white bun</p></div>
+<div class="item"><h3>Plain Chicken Sandwich</h3><span class="p">$15</span><p class="d">Lettuce, tomato and onion</p></div>
+<div class="item"><h3>Veggie Wrap</h3><span class="p">$18</span><p class="d">Hummus, cucumber, carrots, pico de gallo, iceberg lettuce and avocado in a flour tortilla</p></div>
+</section>
+
+<section class="cat" id="tacos"><h2>Tacos</h2><p class="note">Flour tortillas with shredded cabbage, pineapple-mango salsa, avocado and jalapeños.</p>
+<div class="item"><h3>Chicken</h3><span class="p">$16</span></div>
+<div class="item"><h3>Shrimp</h3><span class="p">$18</span></div>
+<div class="item"><h3>Mahi</h3><span class="p">$20</span></div>
+</section>
+
+<section class="cat" id="baskets"><h2>Fried baskets</h2><p class="note">Served with your choice of side.</p>
+<div class="item"><h3>Mahi</h3><span class="p">$18</span></div>
+<div class="item"><h3>Chicken Tenders</h3><span class="p">$14</span></div>
+<div class="item"><h3>Shrimp</h3><span class="p">$16</span></div>
+<div class="item"><h3>Coconut Shrimp</h3><span class="p">$17</span></div>
+</section>
+
+<section class="cat" id="kids"><h2>Kids</h2><p class="note">Served with your choice of side.</p>
+<div class="item"><h3>Burger, Chicken Tenders or Grilled Cheese</h3><span class="p">$10</span></div>
+</section>
+
+<section class="cat" id="sides"><h2>Sides</h2>
+<div class="item"><h3>French Fries, House Chips or Coleslaw</h3><span class="p">$5</span></div>
+<div class="item"><h3>Fruit Bowl or Side Salad</h3><span class="p">$6</span></div>
+</section>
+
+<section class="cat" id="desserts"><h2>Desserts</h2>
+<div class="item"><h3>Pineapple Upside-Down Cake</h3><span class="p">$8</span></div>
+<div class="item pic"><img src="img/dessert.jpg" alt="S'mores Lava Cake" width="88" height="88" loading="lazy"><h3>S'mores Lava Cake</h3><span class="p">$8</span></div>
+</section>
+<p class="note">All items are prepared fresh daily using quality ingredients.</p>
+</div>
+
+<div id="drinks" role="tabpanel" aria-labelledby="t-drinks" hidden>
+<img class="feat" src="img/golden-hour-wide.jpg" alt="Golden Hour cocktail on the bar" width="1200" height="500">
+
+<section class="hh" id="happy-hour"><h2>High Tide Happy Hour</h2><p>Daily drink and appetizer specials. Ask your server for details.</p></section>
+
+<section class="cat" id="cocktails"><h2>Cocktails</h2>
+<div class="item pic"><img src="img/golden-hour.jpg" alt="Golden Hour" width="88" height="88" loading="lazy"><h3>Golden Hour</h3><span class="p">$14</span><p class="d">Captain Morgan Spiced Rum, grapefruit, orange, soda</p></div>
+<div class="item"><h3>Paradise Beach</h3><span class="p">$15</span><p class="d">Tanqueray Gin, Aperol Aperitivo, orange, cranberry, soda</p></div>
+<div class="item pic"><img src="img/poolside-pina.jpg" alt="Poolside Pina" width="88" height="88" loading="lazy"><h3>Poolside Pina</h3><span class="p">$16</span><p class="d">Patrón Silver Tequila, lemon, pineapple, Sprite</p></div>
+<div class="item pic"><img src="img/coastal-crown.jpg" alt="Coastal Crown" width="88" height="88" loading="lazy"><h3>Coastal Crown</h3><span class="p">$16</span><p class="d">Crown Royal Blackberry, lemonade, blackberries, soda</p></div>
+<div class="item pic"><img src="img/surfside-smash.jpg" alt="Surfside Smash" width="88" height="88" loading="lazy"><h3>Surfside Smash</h3><span class="p">$13</span><p class="d">Jim Beam Bourbon, strawberry, lemon, soda</p></div>
+<div class="item pic"><img src="img/pineapple-paloma.jpg" alt="Pineapple Paloma" width="88" height="88" loading="lazy"><h3>Pineapple Paloma</h3><span class="p">$14</span><p class="d">Jose Cuervo Traditional Plata Tequila, grapefruit, soda</p></div>
+<div class="item"><h3>Orange Splash</h3><span class="p">$14</span><p class="d">Jameson Orange Irish Whiskey, triple sec, lemon, lime, Sprite</p></div>
+<div class="item pic"><img src="img/beachside-blush.jpg" alt="Beachside Blush Martini" width="88" height="88" loading="lazy"><h3>Beachside Blush Martini</h3><span class="p">$16</span><p class="d">Tito's Vodka, Cointreau, cranberry, lime, strawberry</p></div>
+<div class="item pic"><img src="img/pink-paradise.jpg" alt="Pink Paradise Martini" width="88" height="88" loading="lazy"><h3>Pink Paradise Martini</h3><span class="p">$15</span><p class="d">Tanqueray Gin, watermelon, lime</p></div>
+<div class="item"><h3>Sunshine Spritz</h3><span class="p">$15</span><p class="d">La Marca Prosecco, Aperol Aperitivo, pineapple, strawberry, soda</p></div>
+<div class="item pic"><img src="img/crimson-colada.jpg" alt="Crimson Colada" width="88" height="88" loading="lazy"><h3>Crimson Colada</h3><span class="p">$14</span><p class="d">Malibu Coconut Rum, cherry, coconut and pineapple. Frozen.</p></div>
+<div class="item pic"><img src="img/frose.jpg" alt="Frosé Lemonade" width="88" height="88" loading="lazy"><h3>Frosé Lemonade</h3><span class="p">$15</span><p class="d">Rosé wine, strawberry, lemon. Frozen.</p></div>
+</section>
+
+<section class="cat" id="beer"><h2>Beer</h2>
+<div class="item"><h3>Domestic</h3><span class="p">$7</span></div>
+<div class="item"><h3>Imports</h3><span class="p">$8</span></div>
+<div class="item pic"><img src="img/beer.jpg" alt="Local craft" width="88" height="88" loading="lazy"><h3>Local craft</h3><span class="p">$9</span></div>
+<p class="note" style="margin-top:14px">On draft</p>
+<ul class="chips"><li>Bud Light</li><li>Miller Lite</li><li>Michelob Ultra</li><li>Shock Top</li><li>Beach Hippie IPA</li><li>Strawberry Lime Cider</li></ul>
+<p class="note" style="margin-top:14px">Bottles</p>
+<ul class="chips"><li>Budweiser</li><li>LandShark</li><li>Corona</li><li>Heineken</li><li>Modelo</li><li>Sam Adams Lager</li><li>Stella Artois</li><li>Goose Island IPA</li><li>Heineken 0.0</li><li>Just the Haze IPA</li></ul>
+</section>
+
+<section class="cat" id="seltzers"><h2>Seltzers</h2>
+<div class="item"><h3>High Noon, Truly</h3><span class="p">$8</span><p class="d">Assorted flavors</p></div>
+</section>
+
+<section class="cat" id="wine"><h2>Wine</h2>
+<div class="item"><h3>House: Woodbridge</h3><span class="p">$9</span><p class="d">Pinot Grigio, Chardonnay, Rosé, Pinot Noir, Cabernet Sauvignon</p></div>
+<div class="item"><h3>VINT by Robert Mondavi Chardonnay</h3><span class="p">$11</span><p class="d">California</p></div>
+<div class="item"><h3>Chateau Ste. Michelle Chardonnay</h3><span class="p">$13</span><p class="d">Washington</p></div>
+<div class="item"><h3>SeaGlass Pinot Grigio</h3><span class="p">$12</span><p class="d">Central Coast</p></div>
+<div class="item"><h3>Barone Fini Pinot Grigio</h3><span class="p">$11</span><p class="d">Northern Italy</p></div>
+<div class="item"><h3>Josh Cellars Sauvignon Blanc</h3><span class="p">$12</span><p class="d">California</p></div>
+<div class="item"><h3>Brancott Estate Sauvignon Blanc</h3><span class="p">$13</span><p class="d">New Zealand</p></div>
+<div class="item"><h3>Rickshaw Pinot Noir</h3><span class="p">$14</span><p class="d">California</p></div>
+<div class="item"><h3>VINT by Robert Mondavi Cabernet Sauvignon</h3><span class="p">$12</span><p class="d">California</p></div>
+<div class="item"><h3>19 Crimes Red Blend</h3><span class="p">$11</span><p class="d">Australia</p></div>
+<div class="item"><h3>Conundrum Red Blend</h3><span class="p">$15</span><p class="d">California</p></div>
+<div class="item"><h3>Maker Rosé of Grenache</h3><span class="p">$13</span><p class="d">Monterey</p></div>
+<div class="item"><h3>La Marca Prosecco</h3><span class="p">$13</span><p class="d">Veneto</p></div>
+</section>
+
+<section class="cat" id="zero-proof"><h2>Zero proof</h2>
+<div class="item"><h3>Strawberry Spice</h3><span class="p">$8</span><p class="d">Strawberry, lemonade, ginger beer</p></div>
+<div class="item"><h3>Cherry Limeade</h3><span class="p">$8</span><p class="d">Cherry, lime juice, soda</p></div>
+<div class="item"><h3>Soft drinks</h3><span class="p">$4</span><p class="d">Coke, Diet Coke, Sprite, Lemonade, Ginger Ale, Iced Tea</p></div>
+</section>
+<p class="note">Alcohol is served to guests 21 and over with valid ID. Please drink responsibly.</p>
+</div>
+
+</div></div>
+</main>
+
+<style>
+footer{background:#2a1530;color:#d9c6d6;font-size:14px}
+footer .wrap{display:grid;gap:12px}
+footer a{color:#fbeee3}
+footer h2{color:var(--sand);font-size:22px}
+</style>
+<footer class="band"><div class="wrap">
+  <h2>The Lookout Rooftop Bar</h2>
+  <p style="margin:0">1000 N Atlantic Ave, Daytona Beach, FL 32118 · <a href="tel:+13863170963">(386) 317-0963</a> · <a href="https://www.facebook.com/LookoutRooftopBar">Facebook</a></p>
+  <p style="margin:0">Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.</p>
+</div></footer>
+
+<script>
+{
+const sets={food:[['social-plates','Social plates'],['flatbreads','Flatbreads'],['salads','Salads'],['handhelds','Handhelds'],['tacos','Tacos'],['baskets','Baskets'],['kids','Kids'],['sides','Sides'],['desserts','Desserts']],
+drinks:[['happy-hour','Happy hour'],['cocktails','Cocktails'],['beer','Beer'],['seltzers','Seltzers'],['wine','Wine'],['zero-proof','Zero proof']]};
+const jump=document.getElementById('jump');
+const show=k=>{
+  for(const p of ['food','drinks']){document.getElementById(p).hidden=p!==k;document.getElementById('t-'+p).setAttribute('aria-selected',p===k)}
+  jump.innerHTML=sets[k].map(([id,l])=>`<a href="#${id}">${l}</a>`).join('');
+};
+document.getElementById('t-food').addEventListener('click',()=>{show('food');scrollTo({top:document.querySelector('.bar').offsetTop})});
+document.getElementById('t-drinks').addEventListener('click',()=>{show('drinks');scrollTo({top:document.querySelector('.bar').offsetTop})});
+const h=location.hash.slice(1);
+show(h==='drinks'||sets.drinks.some(s=>s[0]===h)?'drinks':'food');
+if(h)document.getElementById(h)?.scrollIntoView();
+}
+</script>
+</body>
+</html>
