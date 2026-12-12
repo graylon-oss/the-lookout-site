@@ -12,10 +12,9 @@ Static HTML: `index.html` plus photos in `img/` and self-hosted fonts in `fonts/
 ## Hosting
 Cloudflare Pages, account "The Lookout", project `the-lookout-site`. Every push to `main` deploys to https://the-lookout-site.pages.dev.
 
-While in preview, `functions/_middleware.js` asks for a password on every page. The password lives only in Cloudflare (environment variable `PREVIEW_PASSWORD`, Production). The username can be anything. If the variable is missing, the site stays locked.
+Live at https://lookoutoceanfront.com (launched Dec 12, 2026). The preview password gate was removed at launch; the `PREVIEW_PASSWORD` secret in Cloudflare is no longer used.
 
 ## Before it goes live
 - Client approves the page.
 - Confirm with Marriott whether the site needs the franchisee disclaimer.
 - Website work is an extra under the service agreement: quote it first.
-- Delete `functions/_middleware.js` to remove the password gate, then connect lookoutoceanfront.com in Cloudflare Pages.

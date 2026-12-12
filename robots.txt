@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lookoutoceanfront.com/sitemap.xml
