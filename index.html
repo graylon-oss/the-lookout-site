@@ -7,6 +7,13 @@
 <meta name="description" content="Food and drink menu, hours and location for The Lookout Rooftop Bar, 1000 N Atlantic Ave, Daytona Beach.">
 <meta name="theme-color" content="#131e35">
 <link rel="canonical" href="https://lookoutoceanfront.com/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TR838Y624R"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-TR838Y624R");
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Lookout Rooftop Bar">
 <meta property="og:title" content="The Lookout Rooftop Bar, Daytona Beach">
@@ -79,8 +86,8 @@ img{display:block;max-width:100%}
 <section class="visit" aria-label="Hours and location">
   <div><h2>Sunday to Thursday</h2><p>3 PM to 11 PM</p></div>
   <div><h2>Friday and Saturday</h2><p>11 AM to 11 PM, lunch included</p></div>
-  <div><h2>Find us</h2><p><a href="https://www.google.com/maps/search/?api=1&query=1000+N+Atlantic+Ave+Daytona+Beach+FL+32118">1000 N Atlantic Ave, Daytona Beach</a></p></div>
-  <div><h2>Call</h2><p><a href="tel:+13863170963">(386) 317-0963</a></p></div>
+  <div><h2>Find us</h2><p><a data-track="directions_click" data-where="hours_band" href="https://www.google.com/maps/search/?api=1&query=1000+N+Atlantic+Ave+Daytona+Beach+FL+32118">1000 N Atlantic Ave, Daytona Beach</a></p></div>
+  <div><h2>Call</h2><p><a data-track="call_click" data-where="hours_band" href="tel:+13863170963">(386) 317-0963</a></p></div>
 </section>
 
 <nav class="bar-nav" aria-label="Menu">
@@ -277,12 +284,17 @@ footer .fine{margin-top:18px;font-size:14px}
 <footer>
   <p class="name">The Lookout</p>
   <p>1000 N Atlantic Ave, Daytona Beach, FL 32118</p>
-  <p><a href="tel:+13863170963">(386) 317-0963</a></p>
+  <p><a data-track="call_click" data-where="footer" href="tel:+13863170963">(386) 317-0963</a></p>
   <p><a href="https://www.facebook.com/LookoutRooftopBar">The Lookout on Facebook</a></p>
   <p class="fine">Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.</p>
+  <p class="fine"><a href="/privacy">Privacy</a></p>
 </footer>
 
 <script>
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-track]");
+  if (a && window.gtag) gtag("event", a.dataset.track, { link_location: a.dataset.where });
+});
 {
   const sets = {
     food: [["social-plates","Social plates"],["flatbreads","Flatbreads"],["salads","Salads"],["handhelds","Handhelds"],["tacos","Tacos"],["baskets","Baskets"],["kids","Kids"],["sides","Sides"],["desserts","Desserts"]],
