@@ -46,12 +46,14 @@ body{margin:0;background:var(--night);color:var(--surf);font:400 17px/1.5 var(--
 a{color:inherit}
 :focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 img{display:block;max-width:100%}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 16px;background:var(--surf);color:var(--night);font:600 16px/1 var(--sans);border-radius:3px}
+.skip:focus{top:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Hero: the photo, with the logo lockup set in type over the sky */
 .hero{position:relative;background:var(--deep)}
 .hero img{width:100%;height:clamp(420px,72vh,760px);object-fit:cover;object-position:62% 64%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,39,.62) 0%,rgba(12,20,39,.08) 42%,rgba(12,20,39,0) 60%,rgba(19,30,53,.9) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,39,.62) 0%,rgba(12,20,39,.08) 42%,rgba(12,20,39,0) 60%,rgba(19,30,53,.9) 100%),linear-gradient(90deg,rgba(12,20,39,.82) 0%,rgba(12,20,39,.68) 38%,rgba(12,20,39,0) 66%)}
 .lockup{position:absolute;z-index:1;left:max(6vw,20px);top:clamp(28px,7vh,72px);margin:0;font-weight:400;line-height:1;text-shadow:0 2px 24px rgba(12,20,39,.45)}
 .lockup .the,.lockup .bar{display:block;font:600 clamp(13px,1.5vw,17px)/1 var(--sign);letter-spacing:.32em;text-transform:uppercase}
 .lockup .word{display:block;font:400 clamp(76px,15vw,176px)/.9 var(--script);margin:.06em 0 .1em -.04em}
@@ -66,6 +68,7 @@ img{display:block;max-width:100%}
 
 /* Tabs and section links */
 .bar-nav{position:sticky;top:0;z-index:5;background:var(--night);border-bottom:1px solid rgba(69,135,179,.45)}
+@media (max-height:500px){.bar-nav{position:static}html{scroll-padding-top:0}}
 .tabs{display:flex;gap:34px;padding:14px max(6vw,20px) 0}
 .tabs button{appearance:none;background:none;border:0;padding:6px 0 10px;min-height:44px;color:var(--haze);font:600 23px/1 var(--sign);cursor:pointer;border-bottom:3px solid transparent}
 .tabs button[aria-selected=true]{color:var(--surf);border-bottom-color:var(--sun)}
@@ -76,6 +79,7 @@ img{display:block;max-width:100%}
 </style>
 </head>
 <body>
+<a class="skip" href="#menu-start">Skip to menu</a>
 
 <header class="hero">
   <img src="img/rooftop-sunset-1800.jpg" srcset="img/rooftop-sunset-900.jpg 900w, img/rooftop-sunset-1800.jpg 1800w" sizes="100vw" width="1800" height="1350" alt="The Lookout rooftop at sunset, tables along the glass rail above the Atlantic">
@@ -93,13 +97,14 @@ img{display:block;max-width:100%}
 <nav class="bar-nav" aria-label="Menu">
   <div class="tabs" role="tablist">
     <button role="tab" id="t-food" aria-selected="true" aria-controls="food">Food</button>
-    <button role="tab" id="t-drinks" aria-selected="false" aria-controls="drinks">Drinks</button>
+    <button role="tab" id="t-drinks" aria-selected="false" aria-controls="drinks" tabindex="-1">Drinks</button>
   </div>
   <div class="jump" id="jump"></div>
 </nav>
 
 <style>
 main{padding:clamp(28px,5vw,56px) max(6vw,20px) 24px}
+main:focus{outline:none}
 .panel{max-width:1120px}
 @media(min-width:980px){.cols{columns:2;column-gap:72px}}
 .sec{break-inside:avoid;margin:0 0 52px}
@@ -121,6 +126,7 @@ main{padding:clamp(28px,5vw,56px) max(6vw,20px) 24px}
 
 /* Cocktail lineup: the one place photos run in a row */
 .lineup{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(6vw,20px);margin:0 calc(-1 * max(6vw,20px)) 40px;padding:0 max(6vw,20px) 8px;scrollbar-width:thin;scrollbar-color:var(--sea) transparent}
+.lineup:focus-visible{outline-offset:-2px}
 .lineup figure{flex:0 0 clamp(140px,18vw,190px);margin:0;scroll-snap-align:start}
 .lineup img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:3px}
 .lineup figcaption{margin-top:8px;font:500 15px/1.25 var(--sign);color:var(--surf)}
@@ -128,7 +134,7 @@ main{padding:clamp(28px,5vw,56px) max(6vw,20px) 24px}
 .hh h2{margin:0;font:400 clamp(34px,4vw,44px)/1.1 var(--script)}
 .hh p{margin:6px 0 0;color:var(--haze)}
 </style>
-<main>
+<main id="menu-start" tabindex="-1">
 
 <div id="food" class="panel" role="tabpanel" aria-labelledby="t-food">
 <div class="cols">
@@ -205,7 +211,7 @@ main{padding:clamp(28px,5vw,56px) max(6vw,20px) 24px}
 
 <div class="hh" id="happy-hour"><h2>High Tide Happy Hour</h2><p>Daily drink and appetizer specials. Ask your server for details.</p></div>
 
-<div class="lineup" id="lineup" aria-label="Cocktail photos">
+<div class="lineup" id="lineup" role="region" aria-label="Cocktail photos, scrolls sideways" tabindex="0">
   <figure><img src="img/golden-hour.jpg" width="320" height="320" alt="Golden Hour" loading="lazy"><figcaption>Golden Hour</figcaption></figure>
   <figure><img src="img/crimson-colada.jpg" width="320" height="320" alt="Crimson Colada" loading="lazy"><figcaption>Crimson Colada</figcaption></figure>
   <figure><img src="img/coastal-crown.jpg" width="320" height="320" alt="Coastal Crown" loading="lazy"><figcaption>Coastal Crown</figcaption></figure>
@@ -305,14 +311,28 @@ document.addEventListener("click", (e) => {
   const show = (k) => {
     for (const p of ["food","drinks"]) {
       document.getElementById(p).hidden = p !== k;
-      document.getElementById("t-" + p).setAttribute("aria-selected", p === k);
+      const t = document.getElementById("t-" + p);
+      t.setAttribute("aria-selected", p === k);
+      t.tabIndex = p === k ? 0 : -1;
     }
     jump.innerHTML = sets[k].map(([id, l]) => `<a href="#${id}">${l}</a>`).join("");
   };
-  for (const k of ["food","drinks"]) {
-    document.getElementById("t-" + k).addEventListener("click", () => {
-      show(k);
-      if (window.scrollY > nav.offsetTop) window.scrollTo({ top: nav.offsetTop });
+  const keys = ["food","drinks"];
+  const pick = (k) => {
+    show(k);
+    if (window.scrollY > nav.offsetTop) window.scrollTo({ top: nav.offsetTop });
+  };
+  for (const k of keys) {
+    const t = document.getElementById("t-" + k);
+    t.addEventListener("click", () => pick(k));
+    t.addEventListener("keydown", (e) => {
+      const i = keys.indexOf(k);
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: keys.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault();
+      const next = keys[(n + keys.length) % keys.length];
+      pick(next);
+      document.getElementById("t-" + next).focus();
     });
   }
   const h = location.hash.slice(1);
